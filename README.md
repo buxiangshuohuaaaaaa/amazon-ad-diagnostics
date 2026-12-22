@@ -50,3 +50,7 @@ npm run dev
 | 历史记录读写 | [src/hooks/useHistory.ts](src/hooks/useHistory.ts) |
 
 提交前运行 `npm run typecheck`、`npm run build` 和 `npm run lint`，并验证诊断及历史记录页面。规则调整时复查受影响的指标组合。
+
+## 开源参考
+
+[广告波动诊断的开源项目与复用方式](docs/open-source-reuse.md)
