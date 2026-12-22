@@ -23,21 +23,30 @@
 - Dashboard：整体状态概览
 - Scenarios：所有场景说明文档
 - Tutorial：使用指引
-- History：历史诊断记录（Supabase 存储）
+- History：历史诊断记录，保存在当前浏览器的 localStorage
 
 ## 技术栈
 
 - React 18 + TypeScript
 - Vite
 - Tailwind CSS
-- Supabase（数据持久化）
 - React Router v7
 
 ## 本地运行
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-需配置 Supabase 环境变量（`VITE_SUPABASE_URL` 和 `VITE_SUPABASE_ANON_KEY`）。
+当前启动流程无需配置 Supabase 环境变量。
+
+## 维护入口
+
+| 修改内容 | 入口 |
+| --- | --- |
+| 场景匹配、风险与排查建议 | [src/engine/diagnosis.ts](src/engine/diagnosis.ts) |
+| 诊断表单与结果展示 | [src/pages/Diagnosis.tsx](src/pages/Diagnosis.tsx) |
+| 历史记录读写 | [src/hooks/useHistory.ts](src/hooks/useHistory.ts) |
+
+提交前运行 `npm run typecheck`、`npm run build` 和 `npm run lint`，并验证诊断及历史记录页面。规则调整时复查受影响的指标组合。
